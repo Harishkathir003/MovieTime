@@ -1,0 +1,543 @@
+
+/* Overall Page */
+#root {
+    min-height: 100vh;
+    width: 100%;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #111116;
+    color: #ffffff;
+    font-family: Arial, sans-serif;
+}
+
+/* Main Container */
+.app-container {
+    width: 100%;
+    min-height: 100vh;
+    padding: 40px 6%;
+}
+
+/* Header */
+.header {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.header h1 {
+    font-size: 45px;
+    color: #ffffff;
+    margin-bottom: 10px;
+}
+
+.header h2 {
+    font-size: 25px;
+    color: #ff4757;
+}
+
+
+/* Header top section */
+.header-top {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    min-height: 50px;
+}
+
+.header-top h1 {
+    margin: 0;
+}
+
+/* Search section */
+.header-actions {
+    position: absolute;
+    right: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.search-icon-button {
+    background: transparent;
+    border: none;
+    color: white;
+    cursor: pointer;
+    padding: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.search-icon-button:hover {
+    color: #ff4757;
+}
+
+.movie-search-input {
+    width: 280px;
+    padding: 10px 12px;
+    border: 1px solid #ff4757;
+    border-radius: 20px;
+    outline: none;
+    background: #222;
+    color: white;
+    font-size: 14px;
+}
+
+.movie-search-input::placeholder {
+    color: #aaa;
+}
+
+/* Login and Signup Buttons */
+
+.login-button,
+.signup-button {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.login-button {
+    background-color: transparent;
+    color: white;
+    border: 1px solid white;
+}
+
+.signup-button {
+    background-color: #e50914;
+    color: white;
+}
+
+/* Authentication Popup */
+
+.auth-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.8);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.auth-modal {
+    position: relative;
+    width: 350px;
+    padding: 30px;
+    background: #1c1c1c;
+    color: white;
+    border-radius: 12px;
+    text-align: center;
+}
+
+.auth-modal input {
+    width: 100%;
+    padding: 12px;
+    margin: 10px 0;
+    box-sizing: border-box;
+    border: 1px solid #555;
+    border-radius: 6px;
+    background: #333;
+    color: white;
+}
+
+.auth-modal form > button {
+    width: 100%;
+    padding: 12px;
+    margin-top: 12px;
+    background: #e50914;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.auth-close {
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    background: none;
+    color: white;
+    border: none;
+    font-size: 25px;
+    cursor: pointer;
+}
+
+.auth-error {
+    color: #ff4757;
+    font-size: 14px;
+}
+
+.auth-modal button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* No search results */
+.no-movies {
+    width: 100%;
+    text-align: center;
+    color: white;
+    font-size: 18px;
+    padding: 30px;
+}
+
+/* Movie Grid */
+.movie-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+    max-width: 1200px;
+    margin: auto;
+}
+
+/* Movie Card */
+.movie-card {
+    background-color: #1d1d26;
+    border: 1px solid #30303b;
+    border-radius: 15px;
+    overflow: hidden;
+    transition: 0.3s ease;
+}
+
+.movie-card:hover {
+    transform: translateY(-8px);
+    border-color: #ff4757;
+}
+
+.poster-container {
+    width: 100%;
+    height: 380px;
+    overflow: hidden;
+    background-color: #292933;
+}
+
+.movie-poster {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+/* Movie Poster */
+.movie-poster {
+    width: 100%;
+    height: 400px;
+    object-fit: cover;
+    display: block;
+    background-color: #292933;
+}
+
+/* Movie Details */
+.movie-details {
+    padding: 20px;
+}
+
+.movie-details h3 {
+    font-size: 22px;
+    margin-bottom: 12px;
+}
+
+.movie-genre {
+    color: #ff4757;
+    margin-bottom: 12px;
+}
+
+.movie-description {
+    color: #b8b8c2;
+    line-height: 1.5;
+    margin-bottom: 12px;
+}
+
+.movie-duration {
+    color: #aaaaaa;
+    margin-bottom: 18px;
+}
+
+/* Book Button */
+.book-button {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-radius: 8px;
+    background-color: #ff4757;
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.book-button:hover {
+    background-color: #e73545;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+    .movie-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .movie-container {
+        grid-template-columns: 1fr;
+    }
+
+    .header h1 {
+        font-size: 32px;
+    }
+}
+.showtime-container {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin: 20px 0;
+}
+
+.showtime-button {
+    padding: 12px 20px;
+    background: #292933;
+    color: white;
+    border: 1px solid #ff4757;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.showtime-button:hover {
+    background: #ff4757;
+}
+
+.seat-section {
+    margin-top: 35px;
+    text-align: center;
+}
+
+.screen {
+    background: #ddd;
+    color: #111;
+    padding: 10px;
+    width: 70%;
+    margin: 25px auto;
+    border-radius: 50% 50% 5px 5px;
+    text-align: center;
+}
+
+.seats-container {
+    display: grid;
+    grid-template-columns: repeat(6, 45px);
+    justify-content: center;
+    gap: 12px;
+    margin: 25px 0;
+}
+
+.seat {
+    padding: 10px;
+    background: #292933;
+    color: white;
+    border: 1px solid #ff4757;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.seat.selected {
+    background: #ff4757;
+    border-color: #ff4757;
+}
+
+.showtime-button.active-time {
+    background-color: #ff4757;
+    color: white;
+    border: 1px solid #ff4757;
+    transform: scale(1.05);
+}
+
+.selected-time {
+    color: #ff4757;
+    font-size: 18px;
+    font-weight: bold;
+    margin: 15px 0;
+}
+.show-times {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 20px 0;
+}
+
+.show-times button {
+    width: 98px;
+    height: 50px;
+    padding: 0;
+    box-sizing: border-box;
+
+    background: #292933;
+    color: white;
+    border: 1px solid #555;
+    border-radius: 8px;
+
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: normal;
+}
+
+.show-times button.show-time-active {
+    background: #ff4757;
+    color: white;
+    border-color: #ff4757;
+}
+.seats-container {
+    display: grid;
+    grid-template-columns: repeat(6, 45px);
+    gap: 15px;
+    justify-content: center;
+    margin: 30px 0;
+}
+
+.seat {
+    width: 45px;
+    height: 40px;
+    background: #292933;
+    color: white;
+    border: 1px solid #777;
+    border-radius: 7px;
+    cursor: pointer;
+}
+
+.seat.selected {
+    background: #ff4757;
+    border-color: #ff4757;
+}
+
+.seat.booked {
+    background: #555;
+    color: #999;
+    border-color: #555;
+    cursor: not-allowed;
+    opacity: 0.5;
+}
+.booking-summary {
+    text-align: center;
+    margin: 25px 0;
+    padding: 20px;
+    background: #1d1d26;
+    border-radius: 10px;
+    line-height: 2;
+}
+
+.booking-summary h3 {
+    color: #ff4757;
+    margin-top: 10px;
+}
+.confirmation-card {
+    max-width: 600px;
+    margin: auto;
+    padding: 30px;
+    background: #1d1d26;
+    border: 1px solid #ff4757;
+    border-radius: 15px;
+    text-align: center;
+}
+
+.confirmation-card > h2 {
+    color: #2ecc71;
+    margin-bottom: 12px;
+}
+
+.confirmation-details {
+    text-align: left;
+    margin: 25px 0;
+    line-height: 2.5;
+}
+
+.confirmation-details h3 {
+    color: #ff4757;
+    margin-top: 15px;
+}
+
+.confirmation-container {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 30px;
+}
+
+.confirmation-card {
+    width: 100%;
+    max-width: 500px;
+    padding: 35px;
+    background: #1d1d26;
+    border: 1px solid #30303b;
+    border-radius: 15px;
+    text-align: center;
+}
+
+.confirmation-card h1 {
+    color: #ff4757;
+    margin-bottom: 20px;
+}
+
+.confirmation-card h2 {
+    margin-bottom: 12px;
+}
+
+.success-message {
+    color: #4ade80;
+    margin-bottom: 25px;
+}
+
+.ticket-details {
+    text-align: left;
+    line-height: 2;
+    margin-bottom: 25px;
+}
+
+.qr-container {
+    background: white;
+    color: #111;
+    padding: 20px;
+    border-radius: 12px;
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 25px;
+}
+.movie-banner {
+    width: 100%;
+    height: 600px;
+    overflow: hidden;
+    margin-bottom: 30px;
+    border-radius: 12px;
+}
+
+.movie-banner img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+/* Mobile responsive */
+@media (max-width: 600px) {
+    .header-top {
+        justify-content: flex-start;
+    }
+
+    .header-actions {
+        right: 0;
+    }
+
+    .movie-search-input {
+        width: 130px;
+    }
+}

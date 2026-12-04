@@ -1,0 +1,94 @@
+.movies-pages{
+    min-height: 100vh;
+    background-color:black;
+    color: white;
+    font-family: Arial, sans-serif;
+}
+.navbar{
+    padding: 20px 40px;
+    background-color: black;
+}
+.logo{
+    color: #ff375f;
+}
+.hero{
+    padding: 100px 20px;
+    text-align: center;
+}
+.hero h1{
+    font-size: 48px;
+}
+.hero p{
+    color: blac;
+}
+
+
+
+
+
+.movie-container {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+  margin-top: 35px;
+}
+
+.movie-card {
+  padding: 20px;
+  background-color: #1b1b23;
+  border: 1px solid #34343e;
+  border-radius: 12px;
+  text-align: center;
+  transition: transform 0.3s ease;
+}
+
+.movie-card:hover {
+  transform: translateY(-8px);
+}
+
+.movie-image {
+  height: 180px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: #292933;
+  border-radius: 8px;
+  font-size: 60px;
+}
+
+.movie-card h3 {
+  font-size: 22px;
+}
+
+.movie-card p {
+  color: #b9b9c3;
+}
+
+.movie-card button {
+  padding: 11px 18px;
+  background-color: #ff375f;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+@media (max-width: 600px) {
+  .movie-container {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+.movie-image{
+    height: 280px;
+    overflow: hidden;
+    border-radius: 8px;
+}
+
+.movie-image img{
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
